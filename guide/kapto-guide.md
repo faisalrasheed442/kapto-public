@@ -746,7 +746,8 @@ How many downloads run at once, connections and speed limits are on the **Speed*
    keeps one file to share; players still let you turn them off. **Forced subtitles only** takes just the lines
    in another language, where a stream marks them.
 4. **Inside the file**: **Title, uploader and date** and **Chapter marks** are written into the file, so a media
-   library shows more than a file name. **Cover image** adds the video's picture where the format allows it.
+   library shows more than a file name. Chapter marks go into MKV files; an MP4 is kept to its picture and
+   sound, so it plays on every TV and player. **Cover image** adds the video's picture where the format allows it.
 5. **Audio language**: for videos with several soundtracks. Type a language code such as `en` or `es`, or leave it
    empty for the video's own language. Type several, such as `en, es`, and turn on **Keep every language
    listed** to keep all of them in one file; your player lets you switch between them.

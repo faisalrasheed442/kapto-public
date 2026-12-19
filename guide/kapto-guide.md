@@ -1187,7 +1187,7 @@ commands. `add` starts Kapto if it isn't running; `get` doesn't need Kapto at al
 
 | Command | What it does |
 |---|---|
-| `kapto-cli add URL [URL …]` | Add downloads. Patterns such as `img[001-100].jpg` work. Add `--dir FOLDER` to choose the folder, `--name FILE` to choose the file name (one link), `--hold` to add without starting, `--queue NAME` to put them in a queue |
+| `kapto-cli add URL [URL …]` | Add downloads. Patterns such as `img[001-100].jpg` work. Add `--dir FOLDER` to choose the folder, `--name FILE` to choose the file name (one link), `--hold` to add without starting, `--queue NAME` to put them in a queue. For a video, `--quality 720p` (or `best`, `1080p`, `audio`…) chooses what it gets, and `--audio-format mp3_320` saves only the sound, as MP3 (also `original`, `mp3_v0`, `mp3_256`, `mp3_192`, `mp3_128`, `opus`, `m4a`, `flac`) |
 | `kapto-cli status` | List the downloads with their ids. `--active` shows only running and waiting ones |
 | `kapto-cli pause ID …` | Pause downloads. `all` pauses everything |
 | `kapto-cli resume ID …` | Resume downloads. `all` resumes everything |
@@ -1196,7 +1196,7 @@ commands. `add` starts Kapto if it isn't running; `get` doesn't need Kapto at al
 | `kapto-cli start` | Start a queue: everything waiting or held in it. `--queue NAME` for one of your queues |
 | `kapto-cli wait [ID …]` | Wait until downloads finish (with no ids: every one not finished yet). `--timeout SECONDS` to stop waiting. Ends with 0 when all finished, 1 when some failed or were stopped, 3 when the time ran out, 4 when Kapto isn't running |
 | `kapto-cli probe URL` | Look a link up without adding it: its name, size and type, and for a video every quality with its size |
-| `kapto-cli get URL` | Download one link right here, in the terminal, without Kapto running. `--dir` and `--name` as for `add`. Prints the saved file's path |
+| `kapto-cli get URL` | Download one link right here, in the terminal, without Kapto running. `--dir`, `--name` and `--quality` as for `add`. Prints the saved file's path |
 
 **For scripts:** add `--json` to any command and it prints one JSON object instead of text, such as
 `{"ok": true, "ids": [12]}` for `add` or `{"ok": true, "downloads": [...]}` for `status`. A failure prints
@@ -1207,10 +1207,12 @@ commands. `add` starts Kapto if it isn't running; `get` doesn't need Kapto at al
 Kapto can be controlled by an AI assistant that speaks MCP (the Model Context Protocol), such as Claude Desktop. It
 is off until you turn it on: **Settings → Remote → AI assistants → Let AI assistants control Kapto**. The assistant
 can then list, add, pause, resume and remove downloads, start a queue, wait for downloads to finish and look a link
-up: nothing more than `kapto-cli` can.
+up: nothing more than `kapto-cli` can. When it adds a video it can choose the quality, or ask for the sound only and
+what it is saved as (MP3, Opus, M4A, FLAC): "download this as MP3" or "get it in 720p" works.
 
 - **Copy setup** puts the entry for your assistant's MCP settings on the clipboard. It runs `kapto-cli mcp`, which
   finds Kapto's key by itself.
+- **Claude Code:** run `claude mcp add kapto -- "C:\Program Files\Kapto\kapto-cli.exe" mcp` once in a terminal.
 - Assistants that connect over HTTP use the address and key shown there (`Authorization: Bearer <key>`).
 - Only this computer can connect, and requests from web pages are refused. **New key** makes the old one stop
   working; switching it off stops it at once.
